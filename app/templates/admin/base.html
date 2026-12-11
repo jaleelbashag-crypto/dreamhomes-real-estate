@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EstatePro Admin{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+    <header class="top-header">
+        <h1>EstatePro</h1>
+        <span>Admin Management Portal</span>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h3>Admin Menu</h3>
+
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('user_management') }}">User Management</a>
+            <a href="{{ url_for('add_user') }}">Add New User</a>
+            <a href="{{ url_for('projects_page') }}">Projects Overview</a>
+            <a href="{{ url_for('activity_log') }}">Activity Log</a>
+            <a href="{{ url_for('roles_page') }}">Roles & Permissions</a>
+            <a href="{{ url_for('assigned_leads_bookings') }}">Assigned Leads & Bookings</a>
+        </aside>
+
+        <main class="main-content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+    <footer>
+        EstatePro Admin Portal &copy; 2026
+    </footer>
+
+</body>
+</html>
