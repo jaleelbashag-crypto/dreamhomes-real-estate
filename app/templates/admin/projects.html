@@ -1,0 +1,47 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Projects Overview - EstatePro{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Projects Overview</h2>
+<p>View users assigned to each project.</p>
+
+<div class="panel">
+    <h3>All Projects ({{ projects|length }})</h3>
+
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Project Name</th>
+                    <th>Total Users</th>
+                    <th>Active Users</th>
+                    <th>Inactive Users</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for project in projects %}
+                <tr>
+                    <td>{{ project.name }}</td>
+                    <td>{{ project.total_users }}</td>
+                    <td>{{ project.active_users }}</td>
+                    <td>{{ project.inactive_users }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">No projects found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <br>
+    <a class="button button-secondary"
+       href="{{ url_for('admin_dashboard') }}">
+        Back to Dashboard
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Assigned Leads & Bookings - EstatePro{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Assigned Leads & Bookings</h2>
+
+<p>View leads and bookings assigned to each team member.</p>
+
+<div class="panel">
+    <h3>Assigned Leads</h3>
+
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Employee Name</th>
+                    <th>Assigned Leads</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for employee in employees %}
+                <tr>
+                    <td>{{ employee.employee_id or '-' }}</td>
+                    <td>{{ employee.full_name }}</td>
+                    <td>{{ employee.assigned_leads }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">No employees found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<br>
+
+<div class="panel">
+    <h3>Assigned Bookings</h3>
+
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Employee Name</th>
+                    <th>Assigned Bookings</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for employee in employees %}
+                <tr>
+                    <td>{{ employee.employee_id or '-' }}</td>
+                    <td>{{ employee.full_name }}</td>
+                    <td>{{ employee.assigned_bookings }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">No employees found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Admin Dashboard - EstatePro{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Admin Dashboard</h2>
+<p>Welcome to the EstatePro Admin Management Portal.</p>
+
+<div class="cards">
+    <a href="{{ url_for('user_management') }}"
+       class="stat-card"
+       style="display: block; text-decoration: none; color: inherit;">
+        <h3>Total Users</h3>
+        <p>{{ stats.total_users }}</p>
+        <span>View all users →</span>
+    </a>
+
+    <a href="{{ url_for('user_management', status='active') }}"
+       class="stat-card"
+       style="display: block; text-decoration: none; color: inherit;">
+        <h3>Active Users</h3>
+        <p>{{ stats.active_users }}</p>
+        <span>View active users →</span>
+    </a>
+
+    <a href="{{ url_for('user_management', status='inactive') }}"
+       class="stat-card"
+       style="display: block; text-decoration: none; color: inherit;">
+        <h3>Inactive Users</h3>
+        <p>{{ stats.inactive_users }}</p>
+        <span>View inactive users →</span>
+    </a>
+
+    <a href="{{ url_for('projects_page') }}"
+       class="stat-card"
+       style="display: block; text-decoration: none; color: inherit;">
+        <h3>Total Projects</h3>
+        <p>{{ stats.total_projects }}</p>
+        <span>View all projects →</span>
+    </a>
+</div>
+
+<div class="panel">
+    <h3>Recent Activities</h3>
+
+    {% if recent_activities %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Action</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for activity in recent_activities %}
+            <tr>
+                <td>{{ activity.date }}</td>
+                <td>{{ activity.action }}</td>
+                <td>{{ activity.details }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No recent activities.</p>
+    {% endif %}
+</div>
+{% endblock %}
