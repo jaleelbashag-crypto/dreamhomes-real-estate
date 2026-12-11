@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ property.title }} | DreamHomes{% endblock %}
+{% block content %}
+<section class="section detail-layout">
+  <div class="detail-main">
+    <img class="detail-image" src="{{ property.image_url or 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400' }}" alt="{{ property.title }}">
+    <div class="detail-heading"><div><span class="eyebrow dark">{{ property.purpose }} · {{ property.property_type }}</span><h1>{{ property.title }}</h1><p class="property-location">⌖ {{ property.locality or '' }} {{ property.city }}</p></div><strong class="detail-price">₹{{ "{:,.0f}".format(property.price) }}{% if property.purpose=='Rent' %}<small>/ month</small>{% endif %}</strong></div>
+    <div class="spec-grid"><div><b>{{ property.bedrooms }}</b><span>Bedrooms</span></div><div><b>{{ property.bathrooms }}</b><span>Bathrooms</span></div><div><b>{{ property.area_sqft or '—' }}</b><span>Sq. ft.</span></div><div><b>{{ property.status }}</b><span>Availability</span></div></div>
+    <h2>About this property</h2><p class="description">{{ property.description or 'Contact us to learn more about this property.' }}</p>
+    {% if property.address %}<h2>Address</h2><p>{{ property.address }}</p>{% endif %}
+  </div>
+  <aside class="booking-panel"><h2>Interested in this property?</h2><p>Request a visit and our team will follow up.</p>
+    <form action="{{ url_for('book_visit', property_id=property.property_id) }}" method="post" class="stack-form">
+      <label>Preferred date<input type="date" name="visit_date" min="{{ today or '' }}" required></label>
+      <label>Preferred time<input type="time" name="visit_time" required></label>
+      <label>Message<textarea name="message" placeholder="Any details we should know?"></textarea></label>
+      <button class="btn btn-gold">Request a visit</button>
+    </form>
+    <form action="{{ url_for('add_wishlist', property_id=property.property_id) }}" method="post"><button class="btn btn-outline full">♡ Save to wishlist</button></form>
+  </aside>
+</section>
+{% endblock %}

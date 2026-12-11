@@ -1,0 +1,12 @@
+<article class="property-card">
+  <a class="property-image" href="{{ url_for('property_detail', property_id=p.property_id) }}">
+    <img src="{{ p.image_url or 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900' }}" alt="{{ p.title }}" loading="lazy">
+    <span class="tag">{{ p.purpose }}</span>
+  </a>
+  <div class="property-info">
+    <div class="property-location">⌖ {{ p.locality or p.city }}, {{ p.city }}</div>
+    <h3><a href="{{ url_for('property_detail', property_id=p.property_id) }}">{{ p.title }}</a></h3>
+    <div class="property-meta">{{ p.property_type }}{% if p.bedrooms %} · {{ p.bedrooms }} bed{% endif %}{% if p.bathrooms %} · {{ p.bathrooms }} bath{% endif %}{% if p.area_sqft %} · {{ p.area_sqft|int }} sq.ft{% endif %}</div>
+    <div class="card-bottom"><strong>₹{{ "{:,.0f}".format(p.price) }}{% if p.purpose == 'Rent' %}<small>/ month</small>{% endif %}</strong><a href="{{ url_for('property_detail', property_id=p.property_id) }}">Details ↗</a></div>
+  </div>
+</article>

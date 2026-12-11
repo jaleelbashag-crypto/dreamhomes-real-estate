@@ -1,0 +1,279 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | DreamHomes</title>
+
+    <!-- Authentication CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/auth.css') }}">
+
+    <!-- Authentication JavaScript -->
+    <script src="{{ url_for('static', filename='js/auth.js') }}"
+            defer>
+    </script>
+</head>
+
+<body>
+
+    <div class="auth-wrapper">
+
+        <!-- =================================
+             LEFT SIDE - IMAGE AND CONTENT
+        ================================== -->
+
+        <section class="auth-visual register-visual">
+
+            <div class="visual-overlay">
+
+                <!-- Website Logo -->
+                <a href="/" class="brand">
+                    Dream<span>Homes.</span>
+                </a>
+
+                <!-- Welcome Content -->
+                <div class="visual-content">
+
+                    <p class="eyebrow">
+                        A PLACE TO BEGIN
+                    </p>
+
+                    <h1>
+                        Your next<br>
+                        chapter starts <em>here.</em>
+                    </h1>
+
+                    <p>
+                        Create an account to save properties,
+                        arrange visits and make your next move
+                        with confidence.
+                    </p>
+
+                </div>
+
+                <!-- Footer Text -->
+                <p class="visual-footer">
+                    Find a home that fits your life.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             RIGHT SIDE - REGISTRATION FORM
+        ================================== -->
+
+        <section class="auth-panel">
+
+            <div class="auth-card register-card">
+
+                <!-- Mobile Logo -->
+                <a href="/" class="mobile-brand">
+                    Dream<span>Homes.</span>
+                </a>
+
+                <!-- Registration Heading -->
+                <p class="eyebrow">
+                    JOIN DREAMHOMES
+                </p>
+
+                <h2>
+                    Create your account
+                </h2>
+
+                <p class="auth-description">
+                    Enter your details to get started.
+                </p>
+
+
+                <!-- =================================
+                     FLASH MESSAGES
+                ================================== -->
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% if messages %}
+
+                        {% for category, message in messages %}
+
+                            <div class="flash-message {{ category }}">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+                <!-- =================================
+                     REGISTRATION FORM
+                ================================== -->
+
+                <form
+                    action="{{ url_for('register') }}"
+                    method="POST"
+                    id="register-form"
+                >
+
+                    <!-- Full Name -->
+                    <label for="name">
+                        Full name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="full_name"
+                        placeholder="Your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+
+                    <!-- Email Address -->
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+
+                    <!-- Phone Number -->
+                    <label for="phone">
+                        Phone number
+                        <span class="optional">(optional)</span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Your phone number"
+                        autocomplete="tel"
+                    >
+
+
+                    <!-- Password -->
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+
+                    <!-- Confirm Password -->
+                    <label for="confirm_password">
+                        Confirm password
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Enter password again"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirm_password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+
+                    <!-- Terms and Conditions -->
+                    <label class="remember terms-check">
+
+                        <input
+                            type="checkbox"
+                            name="terms"
+                            required
+                        >
+
+                        I agree to the Terms and Privacy Policy.
+
+                    </label>
+
+
+                    <!-- Submit Button -->
+                    <button
+                        type="submit"
+                        class="auth-button"
+                    >
+                        Create account <span>â†’</span>
+                    </button>
+
+                </form>
+
+
+                <!-- =================================
+                     LOGIN LINK
+                ================================== -->
+
+                <p class="auth-switch">
+
+                    Already have an account?
+
+                    <a href="{{ url_for('login') }}">
+                        Sign in
+                    </a>
+
+                </p>
+
+
+                <!-- Security Message -->
+                <p class="auth-terms">
+                    Your information is handled securely.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>
+
