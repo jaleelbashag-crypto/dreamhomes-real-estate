@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% block title %}Customer Dashboard | PrimeEstates{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">Welcome, {{ session.get('user_name') }}</h3>
+        <p class="text-muted mb-0">Manage your booked properties, payment schedules, and service requests</p>
+    </div>
+    <button class="btn btn-primary mt-2 mt-md-0" data-bs-toggle="modal" data-bs-target="#serviceModal">
+        <i class="bi bi-plus-circle me-1"></i> Raise Service Request
+    </button>
+</div>
+
+<!-- Summary Stats -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card p-3 border-start border-4 border-primary">
+            <div class="text-muted small fw-semibold">BOOKED PROPERTIES</div>
+            <h3 class="fw-bold mb-0 mt-1">{{ bookings|length }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3 border-start border-4 border-success">
+            <div class="text-muted small fw-semibold">TOTAL AMOUNT PAID</div>
+            <h3 class="fw-bold text-success mb-0 mt-1">₹{{ "{:,.2f}".format(total_paid) }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3 border-start border-4 border-warning">
+            <div class="text-muted small fw-semibold">PENDING DUES</div>
+            <h3 class="fw-bold text-warning mb-0 mt-1">₹{{ "{:,.2f}".format(total_pending) }}</h3>
+        </div>
+    </div>
+</div>
+
+<!-- Booked Properties & Registration Status -->
+<div class="card mb-4">
+    <div class="card-header bg-white py-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-house-check text-primary me-2"></i>Booked Properties & Registration Status</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Property & Unit</th>
+                    <th>Location</th>
+                    <th>Total Value</th>
+                    <th>Booking Status</th>
+                    <th>Registration Status</th>
+                    <th>Booked Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td>
+                        <div class="fw-bold">{{ b.property_name }}</div>
+                        <small class="text-muted">{{ b.unit_number }}</small>
+                    </td>
+                    <td>{{ b.location }}</td>
+                    <td class="fw-semibold">₹{{ "{:,.2f}".format(b.total_amount) }}</td>
+                    <td><span class="badge bg-info text-dark">{{ b.booking_status }}</span></td>
+                    <td>
+                        {% if b.registration_status == 'Completed' %}
+                            <span class="badge bg-success">{{ b.registration_status }}</span>
+                        {% elif b.registration_status == 'Documents Verified' %}
+                            <span class="badge bg-primary">{{ b.registration_status }}</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ b.registration_status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ b.booking_date }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No properties booked yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Payment Schedules & Receipts -->
+<div class="card mb-4">
+    <div class="card-header bg-white py-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-receipt text-success me-2"></i>Payment Schedules & Receipts</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Installment</th>
+                    <th>Property</th>
+                    <th>Amount</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Receipt</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in payments %}
+                <tr>
+                    <td class="fw-semibold">{{ p.installment_name }}</td>
+                    <td><small>{{ p.property_name }} ({{ p.unit_number }})</small></td>
+                    <td class="fw-bold">₹{{ "{:,.2f}".format(p.amount) }}</td>
+                    <td>{{ p.due_date }}</td>
+                    <td>
+                        {% if p.payment_status == 'Paid' %}
+                            <span class="badge bg-success">Paid ({{ p.paid_date }})</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ p.payment_status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if p.receipt_number %}
+                            <button class="btn btn-sm btn-outline-success" onclick="alert('OFFICIAL RECEIPT\nReceipt No: {{ p.receipt_number }}\nProperty: {{ p.property_name }}\nAmount Paid: ₹{{ p.amount }}\nDate: {{ p.paid_date }}')">
+                                <i class="bi bi-file-earmark-check me-1"></i>{{ p.receipt_number }}
+                            </button>
+                        {% else %}
+                            <span class="text-muted small">Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No payment schedules available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Service Requests -->
+<div class="card">
+    <div class="card-header bg-white py-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-headset text-info me-2"></i>Customer Service Requests</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Ticket ID</th>
+                    <th>Category</th>
+                    <th>Subject & Description</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in service_requests %}
+                <tr>
+                    <td>#SR-{{ req.request_id }}</td>
+                    <td><span class="badge bg-secondary">{{ req.category }}</span></td>
+                    <td>
+                        <div class="fw-semibold">{{ req.subject }}</div>
+                        <small class="text-muted">{{ req.description }}</small>
+                    </td>
+                    <td>
+                        <span class="badge {% if req.status == 'Resolved' %}bg-success{% elif req.status == 'In Progress' %}bg-primary{% else %}bg-warning text-dark{% endif %}">
+                            {{ req.status }}
+                        </span>
+                    </td>
+                    <td>{{ req.created_at.strftime('%Y-%m-%d') if req.created_at else '' }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center text-muted py-4">No service requests raised yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="serviceModal" tabindex="-1">
+    <div class="modal-dialog">
+        <form method="POST" action="{{ url_for('customer_dashboard') }}" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Raise Service Request</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Category</label>
+                    <select name="category" class="form-select" required>
+                        <option value="Documentation">Documentation & Registration</option>
+                        <option value="Payment Query">Payment & Receipt Query</option>
+                        <option value="Site Visit">Schedule Site Visit</option>
+                        <option value="Property Maintenance">Property Maintenance</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Subject</label>
+                    <input type="text" name="subject" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea name="description" class="form-control" rows="3" required></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
