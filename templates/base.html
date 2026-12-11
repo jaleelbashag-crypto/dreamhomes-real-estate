@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}DreamHomes{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="{{ url_for('index') }}">Dream<span>Homes</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav class="navigation" id="navigation">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('properties', purpose='Buy') }}">Buy</a>
+    <a href="{{ url_for('properties', purpose='Rent') }}">Rent</a>
+    {% if current_user %}
+      <a href="{{ url_for('wishlist') }}">Wishlist</a>
+      {% if current_role == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Admin</a>{% endif %}
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a class="nav-cta" href="{{ url_for('register') }}">Sign up</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  <div class="flash-wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}<button class="flash-close" aria-label="Dismiss">×</button></div>
+      {% endfor %}
+    {% endwith %}
+  </div>
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer" id="contact">
+  <div><a class="logo footer-logo" href="{{ url_for('index') }}">Dream<span>Homes</span></a><p>Find a place to belong. Discover homes and spaces that fit your life.</p></div>
+  <div><h3>Explore</h3><a href="{{ url_for('properties', purpose='Buy') }}">Buy property</a><a href="{{ url_for('properties', purpose='Rent') }}">Rent property</a><a href="{{ url_for('register') }}">Create account</a></div>
+  <div><h3>Contact</h3><p>info@dreamhomes.example</p><p>Hyderabad, Telangana, India</p></div>
+  <div class="copyright">© 2026 DreamHomes. All rights reserved.</div>
+</footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

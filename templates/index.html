@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}DreamHomes | Find your dream property{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow">A better way to find home</span>
+    <h1>Find a place<br><em>to call yours.</em></h1>
+    <p>Explore thoughtfully selected homes, apartments and spaces across your favourite locations.</p>
+    <form class="search-box" action="{{ url_for('properties') }}" method="get">
+      <label>Location<input name="city" placeholder="City or locality"></label>
+      <label>Property type<select name="type"><option value="">Any type</option><option>Apartment</option><option>Villa</option><option>House</option><option>Plot</option><option>Commercial</option></select></label>
+      <label>Looking to<select name="purpose"><option value="">Buy or rent</option><option>Buy</option><option>Rent</option></select></label>
+      <button class="btn btn-gold" type="submit">Search properties <span>→</span></button>
+    </form>
+  </div>
+</section>
+<section class="section">
+  <div class="section-heading"><div><span class="eyebrow dark">CURATED FOR YOU</span><h2>Featured properties</h2><p>Discover places worth coming home to.</p></div><a class="text-link" href="{{ url_for('properties') }}">View all properties →</a></div>
+  {% if properties %}<div class="property-grid">{% for p in properties %}{% include "_property_card.html" %}{% endfor %}</div>
+  {% else %}<div class="empty-state"><h3>Your next home will be here.</h3><p>New listings will appear as soon as an administrator adds them.</p></div>{% endif %}
+</section>
+<section class="about-strip"><div><span class="eyebrow">THE DREAMHOMES DIFFERENCE</span><h2>More than a property.<br><em>A place for your next chapter.</em></h2></div><p>Search with clarity, compare the details that matter, and request a visit when a place feels right.</p></section>
+<section class="section contact-section"><div><span class="eyebrow dark">LET'S TALK</span><h2>Have a question?</h2><p>Tell us what you are looking for and our team can follow up.</p></div><form class="contact-form" action="{{ url_for('enquiry') }}" method="post"><input name="name" placeholder="Your name" required><input type="email" name="email" placeholder="Email address" required><input name="phone" placeholder="Phone (optional)"><textarea name="message" placeholder="How can we help?" required></textarea><button class="btn btn-dark">Send enquiry</button></form></section>
+{% endblock %}

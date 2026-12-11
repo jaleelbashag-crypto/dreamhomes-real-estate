@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | DreamHomes</title>
+
+    <!-- Authentication CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/auth.css') }}">
+
+    <!-- Authentication JavaScript -->
+    <script src="{{ url_for('static', filename='js/auth.js') }}"
+            defer>
+    </script>
+
+</head>
+
+<body>
+
+    <div class="auth-wrapper">
+
+        <!-- =================================
+             LEFT SIDE - IMAGE AND CONTENT
+        ================================== -->
+
+        <section class="auth-visual">
+
+            <div class="visual-overlay">
+
+                <!-- Website Logo -->
+                <a href="/" class="brand">
+                    Dream<span>Homes.</span>
+                </a>
+
+                <!-- Welcome Content -->
+                <div class="visual-content">
+
+                    <p class="eyebrow">
+                        FIND YOUR PLACE
+                    </p>
+
+                    <h1>
+                        Every dream<br>
+                        deserves a <em>home.</em>
+                    </h1>
+
+                    <p>
+                        Discover beautiful properties and find
+                        a place that feels like yours.
+                    </p>
+
+                </div>
+
+                <!-- Footer Text -->
+                <p class="visual-footer">
+                    Your journey home starts here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             RIGHT SIDE - LOGIN FORM
+        ================================== -->
+
+        <section class="auth-panel">
+
+            <div class="auth-card">
+
+                <!-- Mobile Logo -->
+                <a href="/" class="mobile-brand">
+                    Dream<span>Homes.</span>
+                </a>
+
+
+                <!-- Login Heading -->
+                <p class="eyebrow">
+                    WELCOME BACK
+                </p>
+
+                <h2>
+                    Sign in to your account
+                </h2>
+
+                <p class="auth-description">
+                    Welcome back! Please enter your details.
+                </p>
+
+
+                <!-- =================================
+                     FLASH MESSAGES
+                ================================== -->
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% if messages %}
+
+                        {% for category, message in messages %}
+
+                            <div class="flash-message {{ category }}">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+                <!-- =================================
+                     LOGIN FORM
+                ================================== -->
+
+                <form action="{{ url_for('login') }}"
+                      method="POST">
+
+                    <!-- Email Address -->
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+
+                    <!-- Password Heading -->
+                    <div class="password-heading">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <!-- Forgot Password Link -->
+                        <a href="#">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- Password Input -->
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <!-- Show / Hide Password -->
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+
+                    <!-- Remember Me -->
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            name="remember"
+                        >
+
+                        Remember me
+
+                    </label>
+
+
+                    <!-- Submit Button -->
+                    <button
+                        type="submit"
+                        class="auth-button"
+                    >
+                        Sign in <span>→</span>
+                    </button>
+
+                </form>
+
+
+                <!-- =================================
+                     REGISTER LINK
+                ================================== -->
+
+                <p class="auth-switch">
+
+                    Don't have an account?
+
+                    <a href="{{ url_for('register') }}">
+                        Create account
+                    </a>
+
+                </p>
+
+
+                <!-- Terms and Privacy -->
+                <p class="auth-terms">
+                    By continuing, you agree to our
+                    Terms and Privacy Policy.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>
