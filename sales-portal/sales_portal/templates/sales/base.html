@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} | DreamHomes Sales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('sales.static', filename='css/sales.css') }}">
+</head>
+<body data-page="{{ page }}" data-role="{{ role_key or '' }}">
+{% macro nav(endpoint, key, text) %}
+  <a href="{{ url_for(endpoint) }}" class="nav-link{% if page == key %} active{% endif %}">{{ text }}</a>
+{% endmacro %}
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('sales.dashboard') }}">Dream<span>Homes.</span><small>Sales portal</small></a>
+    <nav>
+      <p class="nav-group">Overview</p>
+      {{ nav('sales.dashboard', 'dashboard', 'Dashboard') }}
+      {% if role_key == 'agent' %}
+        {{ nav('sales.executive_workspace', 'workspace', 'My workspace') }}
+      {% elif role_key in ('manager', 'admin') %}
+        {{ nav('sales.manager_workspace', 'manager', 'Manager workspace') }}
+      {% endif %}
+      {{ nav('sales.reports', 'reports', 'Reports') }}
+      <p class="nav-group">Customers</p>
+      {{ nav('sales.leads', 'leads', 'Leads') }}
+      {{ nav('sales.enquiries', 'enquiries', 'Enquiries') }}
+      {{ nav('sales.followups', 'followups', 'Follow-ups') }}
+      {{ nav('sales.site_visits', 'visits', 'Site visits') }}
+      <p class="nav-group">Deals</p>
+      {{ nav('sales.quotations', 'quotations', 'Quotations') }}
+      {{ nav('sales.bookings', 'bookings', 'Booking requests') }}
+    </nav>
+    <div class="user-box">
+      <div class="avatar">{{ user_name[:1] | upper }}</div>
+      <div class="user-text"><strong>{{ user_name }}</strong><span>{{ role_label }}</span></div>
+      <button class="link-button" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuBtn" type="button" aria-label="Open menu">Menu</button>
+      <h1>{{ title }}</h1>
+      <div class="topbar-actions">{% block actions %}{% endblock %}</div>
+    </header>
+    <main class="content">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+{% block scripts %}{% endblock %}
+<script src="{{ url_for('sales.static', filename='js/sales.js') }}"></script>
+</body>
+</html>

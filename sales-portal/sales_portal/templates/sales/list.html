@@ -1,0 +1,37 @@
+{% extends "sales/base.html" %}
+{% block actions %}
+  {% if page == 'leads' %}<a class="btn btn-ghost" href="{{ url_for('sales.export_leads') }}">Export CSV</a>{% endif %}
+  <button class="btn btn-primary" id="addBtn" type="button">Add new</button>
+{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <input type="search" id="searchBox" placeholder="Search" aria-label="Search">
+  <div class="filters" id="filters"></div>
+  <span class="count" id="countLabel"></span>
+</div>
+<div class="panel table-wrap">
+  <table class="data">
+    <thead id="thead"></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden></div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <button class="icon-button" id="modalClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <form id="form" novalidate>
+      <div class="form-grid" id="formFields"></div>
+      <p class="form-note" id="formNote"></p>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="cancelBtn" type="button">Cancel</button>
+        <button class="btn btn-primary" id="saveBtn" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

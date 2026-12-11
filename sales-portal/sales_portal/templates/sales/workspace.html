@@ -1,0 +1,19 @@
+{% extends "sales/base.html" %}
+{% block content %}
+<section class="workspace">
+  <div class="side-stack">
+    <div class="panel">
+      <div class="panel-head"><h2>Today and overdue</h2><a href="{{ url_for('sales.followups') }}">All follow-ups</a></div>
+      <ul class="mini-list" id="followupList"></ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Next site visits</h2><a href="{{ url_for('sales.site_visits') }}">All visits</a></div>
+      <ul class="mini-list" id="visitList"></ul>
+    </div>
+  </div>
+  <div class="board-wrap">
+    <div class="panel-head"><h2>My pipeline</h2><a href="{{ url_for('sales.leads') }}">Manage leads</a></div>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+{% endblock %}

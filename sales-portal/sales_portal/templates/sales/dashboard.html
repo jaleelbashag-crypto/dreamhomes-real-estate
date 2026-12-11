@@ -1,0 +1,40 @@
+{% extends "sales/base.html" %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>{% endblock %}
+{% block content %}
+<section class="kpi-grid">
+  <a class="kpi" href="{{ url_for('sales.leads') }}"><span>Total leads</span><strong data-kpi="total_leads">–</strong><em data-kpi-note="new_this_week"></em></a>
+  <a class="kpi" href="{{ url_for('sales.leads') }}?priority=Hot"><span>Hot leads in play</span><strong data-kpi="hot_leads">–</strong><em>Need quick attention</em></a>
+  <a class="kpi" href="{{ url_for('sales.followups') }}?when=today"><span>Follow-ups due today</span><strong data-kpi="followups_today">–</strong><em>Calls, messages, meetings</em></a>
+  <a class="kpi" href="{{ url_for('sales.followups') }}?when=overdue"><span>Overdue follow-ups</span><strong class="danger" data-kpi="followups_overdue">–</strong><em>Pending past due time</em></a>
+  <a class="kpi" href="{{ url_for('sales.site_visits') }}?when=upcoming"><span>Site visits this week</span><strong data-kpi="visits_upcoming">–</strong><em>Scheduled, next 7 days</em></a>
+  <a class="kpi" href="{{ url_for('sales.quotations') }}"><span>Open quotations</span><strong data-kpi="open_quotes">–</strong><em>Draft or sent</em></a>
+  <a class="kpi" href="{{ url_for('sales.bookings') }}?status=Pending"><span>Bookings awaiting approval</span><strong data-kpi="pending_bookings">–</strong><em data-kpi-note="booking_value"></em></a>
+  <a class="kpi" href="{{ url_for('sales.leads') }}?status=Won"><span>Conversion rate</span><strong data-kpi="conversion">–</strong><em data-kpi-note="won"></em></a>
+</section>
+
+{% if role_key in ('manager', 'admin') %}
+<a class="notice" id="unassignedNotice" href="{{ url_for('sales.manager_workspace') }}" hidden></a>
+{% endif %}
+
+<section class="grid-2">
+  <div class="panel">
+    <div class="panel-head"><h2>Lead pipeline</h2><a href="{{ url_for('sales.leads') }}">View leads</a></div>
+    <div class="chart-box"><canvas id="funnelChart"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Follow-ups due</h2><a href="{{ url_for('sales.followups') }}">View all</a></div>
+    <ul class="mini-list" id="followupList"></ul>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <div class="panel-head"><h2>Upcoming site visits</h2><a href="{{ url_for('sales.site_visits') }}">View all</a></div>
+    <ul class="mini-list" id="visitList"></ul>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Latest leads</h2><a href="{{ url_for('sales.leads') }}">View all</a></div>
+    <ul class="mini-list" id="recentList"></ul>
+  </div>
+</section>
+{% endblock %}

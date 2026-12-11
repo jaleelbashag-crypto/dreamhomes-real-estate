@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in | DreamHomes Sales (test login)</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('sales.static', filename='css/sales.css') }}">
+  <style>
+    body{display:grid;place-items:center;min-height:100vh;padding:20px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px;width:100%;max-width:420px;display:grid;gap:14px}
+    .card .brand{color:var(--navy);padding:0}
+    .card label{font-weight:600;color:var(--navy);font-size:13px}
+    .hint{background:#faf0dc;border-radius:10px;padding:12px 14px;font-size:13px;color:#7a5410}
+    #msg{color:var(--red);min-height:18px;font-size:13px}
+  </style>
+</head>
+<body>
+  <form class="card" id="f">
+    <a class="brand" href="/">Dream<span>Homes.</span></a>
+    <h1 style="font-size:24px">Sign in to the Sales Portal</h1>
+    <div class="hint">Test login for standalone development. After the merge, the main login page is used.<br>
+      Manager: manager@dreamhomes.test<br>Executive: agent1@dreamhomes.test<br>Password: Sales@123</div>
+    <div><label for="email">Email</label><input id="email" type="email" required autocomplete="username"></div>
+    <div><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"></div>
+    <p id="msg" role="alert"></p>
+    <button class="btn btn-primary" type="submit" style="justify-content:center;padding:12px">Sign in</button>
+  </form>
+  <script>
+    document.getElementById("f").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg"); msg.textContent = "";
+      const res = await fetch("/api/login", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({email: email.value, password: password.value})});
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) location.href = data.redirect; else msg.textContent = data.error || "Could not sign in.";
+    });
+  </script>
+</body>
+</html>

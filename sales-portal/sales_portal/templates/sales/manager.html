@@ -1,0 +1,22 @@
+{% extends "sales/base.html" %}
+{% block content %}
+<section class="panel table-wrap">
+  <div class="panel-head pad"><h2>Team performance, last 90 days</h2><a href="{{ url_for('sales.reports') }}">Full reports</a></div>
+  <table class="data">
+    <thead><tr><th>Sales executive</th><th class="num">Leads</th><th class="num">Won</th><th class="num">Conversion</th><th class="num">Visits done</th><th class="num">Pending follow-ups</th><th class="num">Booking value</th></tr></thead>
+    <tbody id="teamRows"></tbody>
+  </table>
+</section>
+<section class="panel table-wrap">
+  <div class="panel-head pad"><h2>Unassigned leads</h2><span class="muted" id="unassignedCount"></span></div>
+  <table class="data">
+    <thead><tr><th>Lead</th><th>Property interest</th><th>Source</th><th>Priority</th><th>Received</th><th>Assign to</th></tr></thead>
+    <tbody id="unassignedRows"></tbody>
+  </table>
+  <div class="empty" id="unassignedEmpty" hidden>Every open lead has an owner.</div>
+</section>
+<section class="panel">
+  <div class="panel-head"><h2>Bookings waiting for your approval</h2><a href="{{ url_for('sales.bookings') }}?status=Pending">Open booking requests</a></div>
+  <ul class="mini-list" id="pendingBookings"></ul>
+</section>
+{% endblock %}
