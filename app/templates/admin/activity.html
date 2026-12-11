@@ -1,0 +1,35 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Activity Log - EstatePro{% endblock %}
+
+{% block content %}
+<h2 class="page-title">User Activity Log</h2>
+
+<div class="panel">
+    {% if activities %}
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date and Time</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for activity in activities %}
+                <tr>
+                    <td>{{ activity.date }}</td>
+                    <td>{{ activity.action }}</td>
+                    <td>{{ activity.details }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No activities recorded yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

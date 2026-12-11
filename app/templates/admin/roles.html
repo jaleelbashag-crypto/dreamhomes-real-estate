@@ -1,0 +1,33 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Roles and Permissions - EstatePro{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Roles & Permissions</h2>
+
+<div class="panel">
+    <p>Available roles in the EstatePro system.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>S.No.</th>
+                <th>Role Code</th>
+                <th>Role Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for key, value in roles.items() %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ key }}</td>
+                <td>{{ value }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><strong>Note:</strong> This page currently displays the available roles. Actual permission assignment and enforcement will be integrated with the authentication and authorization system.</p>
+</div>
+{% endblock %}
